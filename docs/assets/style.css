@@ -507,3 +507,20 @@ p { margin: 0; }
   .fl-list li { scroll-snap-align: start; }
   .fl-head p::after { content: "（横にスクロールで3会場）"; color: var(--muted); }
 }
+
+/* 目立たせる講習会：主催・後援・協賛 */
+.fe-credit { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--line); padding-top: clamp(18px, 2.6vw, 26px); display: grid; gap: 10px; }
+.fe-credit > div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 4px 14px; align-items: baseline; }
+.fe-credit dt { font-size: 13px; font-weight: 700; color: #FFFFFF; background: var(--navy); border-radius: 999px; text-align: center; padding: 2px 0; }
+.fe-credit dd { margin: 0; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+.fe-credit ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.fe-credit li { font-weight: 700; color: var(--ink); }
+.fe-credit small { display: inline-block; margin-left: 8px; font-size: 12px; color: var(--muted); }
+.cr-local { margin: 4px 0 0; font-size: 13px; line-height: 1.7; }
+.cr-local b { display: inline-block; min-width: 9.5em; color: var(--navy); margin-right: 8px; }
+.cr-local span { color: var(--ink); font-weight: 700; }
+@media (max-width: 720px) {
+  .fe-credit > div { grid-template-columns: 4em minmax(0, 1fr); gap: 4px 10px; }
+  .cr-local b { display: block; min-width: 0; margin: 0; }
+  .cr-local span { display: block; }
+}

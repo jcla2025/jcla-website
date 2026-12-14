@@ -291,6 +291,27 @@ def featured_event(prefix, courses_link=True):
 <div class="fl-head"><h3>チラシ<small>（{len(flyers)}会場）</small></h3><p>{esc(FEATURED.get("flyer_note", ""))}</p></div>
 <ul class="fl-list">{"".join(flyers)}</ul>
 </div>"""
+    credit_html = ""
+    if FEATURED.get("support") or FEATURED.get("organizer"):
+        def names(xs):
+            return "".join(f"<li>{esc(x)}</li>" for x in xs)
+        rows_c = []
+        if FEATURED.get("organizer"):
+            rows_c.append(f'<div><dt>主催</dt><dd><ul>{names([FEATURED["organizer"]])}</ul></dd></div>')
+        for e in evs:
+            if e.get("cohost"):
+                rows_c.append(f'<div><dt>共催</dt><dd><ul>{names(e["cohost"])}</ul><small>{esc(e.get("area", ""))}会場</small></dd></div>')
+        sup = f'<ul>{names(FEATURED.get("support", []))}</ul>'
+        local = []
+        for e in evs:
+            if e.get("support"):
+                d = datetime.date.fromisoformat(e["date"])
+                local.append(f'<p class="cr-local"><b>{d.month}/{d.day} {esc(e.get("venue", ""))}会場</b><span>{"　".join(esc(x) for x in e["support"])}</span></p>')
+        if FEATURED.get("support") or local:
+            rows_c.append(f'<div><dt>{esc(FEATURED.get("support_label", "後援"))}</dt><dd>{sup}{"".join(local)}</dd></div>')
+        if FEATURED.get("sponsor"):
+            rows_c.append(f'<div><dt>協賛</dt><dd><ul>{names(FEATURED["sponsor"])}</ul></dd></div>')
+        credit_html = f'<dl class="fe-credit" aria-label="主催・後援など">{"".join(rows_c)}</dl>'
     more = (f'<a class="fe-more" href="{prefix}courses/#schedule">会場・内容の詳しい案内 →</a>' if courses_link else "")
     if flyers:
         more += '<a href="#flyers">チラシを見る・ダウンロードする ↑</a>'
@@ -312,6 +333,7 @@ def featured_event(prefix, courses_link=True):
 <a href="{VOLUNTEER_URL}" target="_blank" rel="noopener">ボランティアに申し込む →</a></div>
 {f'<p class="fe-links">{more}</p>' if more else ''}
 </div>
+{credit_html}
 </div>
 </div></section>"""
 
