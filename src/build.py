@@ -189,6 +189,7 @@ else if(/line\.me/.test(h))ev='line_click';
 else if(/^mailto:/.test(h))ev='mail_click';
 else if(/contact\/.*#request|contact\/\?topic=/.test(h))ev='request_click';
 else if(/e-shepherd\.jp/.test(h))ev='inars_text_click';
+else if(/assets\/flyers\/.+\.pdf$/.test(h))ev=a.hasAttribute('download')?'flyer_download_click':'flyer_view_click';
 if(ev)gtag('event',ev,{{link_text:t,link_url:h,page_path:location.pathname}});}},true);
 </script>""" if GA_ID else ""
 
@@ -272,9 +273,31 @@ def featured_event(prefix, courses_link=True):
                     f'<span class="fe-time">{esc(e.get("time", ""))}</span>'
                     f'<span class="fe-place"><b>{esc(e.get("venue", e["place"]))}</b><small>{esc(e.get("area", ""))}</small></span></li>')
     points = "".join(f"<li>{esc(x)}</li>" for x in FEATURED.get("points", []))
+    flyers = []
+    for e in evs:
+        if not e.get("flyer"):
+            continue
+        d = datetime.date.fromisoformat(e["date"])
+        src = f'{prefix}assets/flyers/{e["flyer"]}'
+        label = f'{d.month}/{d.day}（{WEEK[d.weekday()]}）{e.get("venue", e["place"])}'
+        dl_name = f'救命講習会チラシ_{d.month}月{d.day}日_{e.get("venue", "")}.pdf'
+        flyers.append(f'<li><a class="fl-img" href="{src}.pdf" target="_blank" rel="noopener" aria-label="{esc(label)}のチラシを開く（PDF）">'
+                      f'<img src="{src}.jpg" alt="{esc(label)} 救命講習会のチラシ" width="640" height="905" loading="lazy"></a>'
+                      f'<p class="fl-cap">{esc(label)}</p>'
+                      f'<a class="fl-dl" href="{src}.pdf" download="{esc(dl_name)}">PDFでダウンロード</a></li>')
+    flyer_html = ""
+    if flyers:
+        flyer_html = f"""<div class="fe-flyers" id="flyers">
+<div class="fl-head"><h3>チラシ<small>（{len(flyers)}会場）</small></h3><p>{esc(FEATURED.get("flyer_note", ""))}</p></div>
+<ul class="fl-list">{"".join(flyers)}</ul>
+</div>"""
     more = (f'<a class="fe-more" href="{prefix}courses/#schedule">会場・内容の詳しい案内 →</a>' if courses_link else "")
+    if flyers:
+        more += '<a href="#flyers">チラシを見る・ダウンロードする ↑</a>'
+
     return f"""<section class="feature-event" id="next-course" aria-labelledby="fe-title"><div class="wrap">
 <div class="fe-card">
+{flyer_html}
 <div class="fe-head">
 <span class="fe-eyebrow">{esc(FEATURED["eyebrow"])}</span>
 <h2 id="fe-title">{esc(FEATURED["title"])}<small>{esc(FEATURED["subtitle"])}</small></h2>

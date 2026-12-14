@@ -17,6 +17,7 @@ else if(/line\.me/.test(h))ev='line_click';
 else if(/^mailto:/.test(h))ev='mail_click';
 else if(/contact\/.*#request|contact\/\?topic=/.test(h))ev='request_click';
 else if(/e-shepherd\.jp/.test(h))ev='inars_text_click';
+else if(/assets\/flyers\/.+\.pdf$/.test(h))ev=a.hasAttribute('download')?'flyer_download_click':'flyer_view_click';
 if(ev)gtag('event',ev,{link_text:t,link_url:h,page_path:location.pathname});},true);
 </script>
 <title>岡山の救命講習・AED講習会 日程と出張講習｜一般社団法人日本臨床ライフサポート協会</title>
@@ -57,6 +58,10 @@ if(ev)gtag('event',ev,{link_text:t,link_url:h,page_path:location.pathname});},tr
 
 <section class="feature-event" id="next-course" aria-labelledby="fe-title"><div class="wrap">
 <div class="fe-card">
+<div class="fe-flyers" id="flyers">
+<div class="fl-head"><h3>チラシ<small>（3会場）</small></h3><p>印刷して配ったり、メールやLINEで送ったりして、ご家族・職場・地域の方へご自由にご紹介ください。</p></div>
+<ul class="fl-list"><li><a class="fl-img" href="../assets/flyers/2026-12-saidaiji.pdf" target="_blank" rel="noopener" aria-label="12/19（土）藤田病院のチラシを開く（PDF）"><img src="../assets/flyers/2026-12-saidaiji.jpg" alt="12/19（土）藤田病院 救命講習会のチラシ" width="640" height="905" loading="lazy"></a><p class="fl-cap">12/19（土）藤田病院</p><a class="fl-dl" href="../assets/flyers/2026-12-saidaiji.pdf" download="救命講習会チラシ_12月19日_藤田病院.pdf">PDFでダウンロード</a></li><li><a class="fl-img" href="../assets/flyers/2026-12-bizen.pdf" target="_blank" rel="noopener" aria-label="12/20（日）市立備前病院のチラシを開く（PDF）"><img src="../assets/flyers/2026-12-bizen.jpg" alt="12/20（日）市立備前病院 救命講習会のチラシ" width="640" height="905" loading="lazy"></a><p class="fl-cap">12/20（日）市立備前病院</p><a class="fl-dl" href="../assets/flyers/2026-12-bizen.pdf" download="救命講習会チラシ_12月20日_市立備前病院.pdf">PDFでダウンロード</a></li><li><a class="fl-img" href="../assets/flyers/2026-12-akaiwa.pdf" target="_blank" rel="noopener" aria-label="12/20（日）赤磐医師会病院のチラシを開く（PDF）"><img src="../assets/flyers/2026-12-akaiwa.jpg" alt="12/20（日）赤磐医師会病院 救命講習会のチラシ" width="640" height="905" loading="lazy"></a><p class="fl-cap">12/20（日）赤磐医師会病院</p><a class="fl-dl" href="../assets/flyers/2026-12-akaiwa.pdf" download="救命講習会チラシ_12月20日_赤磐医師会病院.pdf">PDFでダウンロード</a></li></ul>
+</div>
 <div class="fe-head">
 <span class="fe-eyebrow">12月の救命講習会　受付中</span>
 <h2 id="fe-title">贈ろう、安心を<small>お餅の季節の前に。窒息と心肺蘇生の救命講習会</small></h2>
@@ -69,7 +74,7 @@ if(ev)gtag('event',ev,{link_text:t,link_url:h,page_path:location.pathname});},tr
 <p class="fe-note">3会場とも同じフォームから申し込めます。修了証をお作りするため、ご家族で参加する場合もお一人ずつご入力ください。</p>
 <div class="fe-vol"><p><b>ボランティアとして参加する方へ</b>会場の準備と片付けをお手伝いいただき、講習の時間は受講者と一緒に講習にも参加できます。ボランティアの申込は別のフォームです。受講の修了証とボランティア実績証の<b class="em">両方をご希望の方は、両方のフォームからお申し込みください。</b></p>
 <a href="https://x.gd/QW4lP" target="_blank" rel="noopener">ボランティアに申し込む →</a></div>
-
+<p class="fe-links"><a href="#flyers">チラシを見る・ダウンロードする ↑</a></p>
 </div>
 </div>
 </div></section>
