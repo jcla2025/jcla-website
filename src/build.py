@@ -313,17 +313,14 @@ def featured_event(prefix, courses_link=True):
             rows_c.append(f'<div><dt>協賛</dt><dd><ul>{names(FEATURED["sponsor"])}</ul></dd></div>')
         credit_html = f'<dl class="fe-credit" aria-label="主催・後援など">{"".join(rows_c)}</dl>'
     more = (f'<a class="fe-more" href="{prefix}courses/#schedule">会場・内容の詳しい案内 →</a>' if courses_link else "")
-    if flyers:
-        more += '<a href="#flyers">チラシを見る・ダウンロードする ↑</a>'
 
     return f"""<section class="feature-event" id="next-course" aria-labelledby="fe-title"><div class="wrap">
 <div class="fe-card">
-{flyer_html}
 <div class="fe-head">
 <span class="fe-eyebrow">{esc(FEATURED["eyebrow"])}</span>
 <h2 id="fe-title">{esc(FEATURED["title"])}<small>{esc(FEATURED["subtitle"])}</small></h2>
 <p>{esc(FEATURED["text"])}</p>
-<ul class="fe-points">{points}</ul>
+<ul class="fe-points">{points}</ul>{'<p class="fe-flyer-link"><a href="#flyers">チラシ（PDF）はこちら ↓</a></p>' if flyers else ''}
 </div>
 <div class="fe-body">
 <ol class="fe-list" aria-label="日程と会場">{"".join(rows)}</ol>
@@ -333,6 +330,7 @@ def featured_event(prefix, courses_link=True):
 <a href="{VOLUNTEER_URL}" target="_blank" rel="noopener">ボランティアに申し込む →</a></div>
 {f'<p class="fe-links">{more}</p>' if more else ''}
 </div>
+{flyer_html}
 {credit_html}
 </div>
 </div></section>"""
