@@ -130,10 +130,10 @@ b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAtt
 n.addEventListener('click',function(e){{if(e.target.tagName==='A'){{n.classList.remove('open');b.setAttribute('aria-expanded','false');}}}});}})();
 (function(){{var L=document.querySelectorAll('a[data-zoom]');if(!L.length)return;
 var v=document.createElement('div');v.className='fl-viewer';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
-v.innerHTML='<div class="flv-bar"><span class="flv-title"></span><button type="button" class="flv-close">× 閉じる</button></div><div class="flv-body"><img alt=""></div><div class="flv-foot"><a class="flv-dl" href="#">↓ PDFでダウンロード</a><button type="button" class="flv-close flv-close2">閉じて戻る</button></div>';
+v.innerHTML='<div class="flv-bar"><span class="flv-title"></span><button type="button" class="flv-close">× 閉じる</button></div><div class="flv-body"><img alt=""></div><div class="flv-foot"><a class="flv-dl" href="#">PDFを開く（保存・印刷）</a><button type="button" class="flv-close flv-close2">閉じて戻る</button></div>';
 document.body.appendChild(v);var img=v.querySelector('img'),t=v.querySelector('.flv-title'),dl=v.querySelector('.flv-dl'),opened=false;
 function shut(fromPop){{if(!opened)return;opened=false;v.hidden=true;document.documentElement.classList.remove('flv-open');img.removeAttribute('src');if(!fromPop&&history.state&&history.state.flv)history.back();}}
-L.forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();img.src=a.getAttribute('data-zoom');img.alt=a.getAttribute('data-label')+'のポスター';t.textContent=a.getAttribute('data-label');dl.href=a.getAttribute('data-pdf');dl.setAttribute('download',a.getAttribute('data-dl'));
+L.forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();img.src=a.getAttribute('data-zoom');img.alt=a.getAttribute('data-label')+'のポスター';t.textContent=a.getAttribute('data-label');dl.href=a.getAttribute('data-pdf');
 v.hidden=false;opened=true;document.documentElement.classList.add('flv-open');try{{history.pushState({{flv:1}},'');}}catch(_){{}}v.querySelector('.flv-close').focus();
 if(window.gtag)gtag('event','flyer_view_click',{{link_url:a.getAttribute('data-pdf')}});}});}});
 v.querySelectorAll('.flv-close').forEach(function(c){{c.addEventListener('click',function(){{shut(false);}});}});
@@ -201,7 +201,7 @@ else if(/line\.me/.test(h))ev='line_click';
 else if(/^mailto:/.test(h))ev='mail_click';
 else if(/contact\/.*#request|contact\/\?topic=/.test(h))ev='request_click';
 else if(/e-shepherd\.jp/.test(h))ev='inars_text_click';
-else if(/assets\/flyers\/.+\.pdf$/.test(h))ev=a.hasAttribute('download')?'flyer_download_click':'flyer_view_click';
+else if(/assets\/flyers\/.+\.pdf$/.test(h))ev='flyer_download_click';
 if(ev)gtag('event',ev,{{link_text:t,link_url:h,page_path:location.pathname}});}},true);
 </script>""" if GA_ID else ""
 
@@ -296,7 +296,7 @@ def featured_event(prefix, courses_link=True):
         flyers.append(f'<li><a class="fl-img" href="{src}-large.jpg" data-zoom="{src}-large.jpg" data-pdf="{src}.pdf" data-dl="{esc(dl_name)}" data-label="{esc(label)}" aria-label="{esc(label)}のポスターを大きく見る">'
                       f'<img src="{src}.jpg" alt="{esc(label)} 救命講習会のポスター" width="640" height="905" loading="lazy"><span class="fl-zoom" aria-hidden="true">タップで拡大</span></a>'
                       f'<p class="fl-cap">{esc(label)}</p>'
-                      f'<a class="fl-dl" href="{src}.pdf" download="{esc(dl_name)}">PDFでダウンロード</a></li>')
+                      f'<a class="fl-dl" href="{src}.pdf">PDFを開く（保存・印刷）</a></li>')
     flyer_html = ""
     if flyers:
         flyer_html = f"""<div class="fe-flyers" id="flyers">
