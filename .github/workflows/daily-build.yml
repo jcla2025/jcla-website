@@ -1,0 +1,31 @@
+# 毎朝（日本時間 0:15ごろ）ホームページを作り直す。
+# 講習会の「受付中 → 開催しました → 出張講習会、うかがいます」の切り替えや、
+# 開催予定・これまでの講習会の振り分けを、日付に合わせて自動で行うため。
+name: daily-build
+on:
+  schedule:
+    - cron: "15 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build
+        env:
+          TZ: Asia/Tokyo
+        run: python3 src/build.py
+      - name: commit if changed
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git config user.name jcla2025
+            git config user.email jcla2025@users.noreply.github.com
+            git add docs
+            git commit -m "毎日の自動更新（日付に合わせた表示の切り替え）"
+            git push
+          fi

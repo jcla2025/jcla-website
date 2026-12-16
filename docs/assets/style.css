@@ -543,3 +543,28 @@ p { margin: 0; }
 .flv-close2 { padding: 11px 20px; }
 .flv-share { font: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; background: transparent; border: 2px solid #FFFFFF; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
 .flv-hint { flex-basis: 100%; margin: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,0.8); }
+
+/* 大きな枠：開催しました／出張講習会、うかがいます */
+.fe-list .fe-count { margin-left: auto; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+.fe-list .fe-count b { font-family: var(--serif); font-size: 22px; color: var(--accent); margin-right: 2px; }
+.fe-total { margin: 16px 0 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.fe-total b { font-family: var(--serif); font-size: 30px; color: var(--accent); margin: 0 4px; }
+.fe-photos { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fe-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.or-lead { margin: 16px 0 0; font-size: clamp(17px, 2vw, 20px); font-weight: 800; color: var(--accent); line-height: 1.6; }
+.or-conds { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+.or-conds li { position: relative; padding-left: 28px; font-size: 15px; line-height: 1.7; color: var(--ink); }
+.or-conds li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: #FFFFFF; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 3px; }
+.or-recent { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: clamp(18px, 2.6vw, 26px); }
+.or-recent h3 { margin: 0 0 14px; font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--ink); }
+.or-recent ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.or-recent a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+.or-recent img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.or-date { font-size: 12px; color: var(--muted); }
+.or-title { font-size: 14px; font-weight: 700; line-height: 1.6; }
+@media (max-width: 720px) {
+  .fe-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .or-recent ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .or-recent li { scroll-snap-align: start; }
+}
+.fe-outreach .fe-head h2, .fe-after .fe-head h2 { font-size: clamp(28px, 3.3vw, 40px); }

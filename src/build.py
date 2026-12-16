@@ -9,13 +9,15 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from content import (KODOMO_CARD_URL, GA_ID, INARS_TEXT_URL, FEATURED, FORM_ENDPOINT, FOUNDED, HISTORY, AREA_INARS, AREA_PUBLIC, AREAS, EMAIL, EVENTS, INARS_COURSES, INARS_LIST_URL, INARS_WORKSHOPS, INARS_WS_LIST_URL, LINE_URL, ORG_NAME,
+from content import (OUTREACH, KODOMO_CARD_URL, GA_ID, INARS_TEXT_URL, FEATURED, FORM_ENDPOINT, FOUNDED, HISTORY, AREA_INARS, AREA_PUBLIC, AREAS, EMAIL, EVENTS, INARS_COURSES, INARS_LIST_URL, INARS_WORKSHOPS, INARS_WS_LIST_URL, LINE_URL, ORG_NAME,
                      ORG_SHORT, PHOTOS, PLANS, REPORTS, REPORT_CATEGORIES, SITE_URL, SNS, VOLUNTEER_URL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
 STATIC = os.path.join(os.path.dirname(__file__), "static")
-TODAY = datetime.date.today().isoformat()
+# 日本時間の今日（BUILD_DATE=YYYY-MM-DD で、ある日の表示を試せる）
+from zoneinfo import ZoneInfo
+TODAY = os.environ.get("BUILD_DATE") or datetime.datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
 WEEK = "月火水木金土日"
 
 ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
@@ -286,10 +288,16 @@ def featured_event(prefix, courses_link=True):
     """トップ・講習会ページの「今いちばん案内したい講習会」枠。開催日が全部過ぎたら出さない。"""
     if not FEATURED:
         return ""
-    evs = sorted([e for e in EVENTS if e.get("series") == FEATURED["series"] and e["date"] >= TODAY],
-                 key=lambda e: (e["date"], e.get("time", "")))
-    if not evs:
+    allevs = sorted([e for e in EVENTS if e.get("series") == FEATURED["series"]],
+                    key=lambda e: (e["date"], e.get("time", "")))
+    if not allevs:
         return ""
+    upcoming = [e for e in allevs if e["date"] >= TODAY]
+    last = datetime.date.fromisoformat(allevs[-1]["date"])
+    after_until = (last + datetime.timedelta(days=FEATURED.get("after_days", 0))).isoformat()
+    if not upcoming and TODAY > after_until:
+        return ""
+    evs = upcoming or allevs
     rows = []
     for e in evs:
         d = datetime.date.fromisoformat(e["date"])
@@ -336,6 +344,8 @@ def featured_event(prefix, courses_link=True):
         if FEATURED.get("sponsor"):
             rows_c.append(f'<div><dt>協賛</dt><dd><ul>{names(FEATURED["sponsor"])}</ul></dd></div>')
         credit_html = f'<dl class="fe-credit" aria-label="主催・後援など">{"".join(rows_c)}</dl>'
+    if not upcoming:
+        return after_panel(prefix, allevs, credit_html)
     more = (f'<a class="fe-more" href="{prefix}courses/#schedule">会場・内容の詳しい案内 →</a>' if courses_link else "")
 
     return f"""<section class="feature-event" id="next-course" aria-labelledby="fe-title"><div class="wrap">
@@ -356,6 +366,75 @@ def featured_event(prefix, courses_link=True):
 </div>
 {flyer_html}
 {credit_html}
+</div>
+</div></section>"""
+
+
+def after_panel(prefix, evs, credit_html):
+    """講習会が終わってから after_days 日間、同じ枠を「開催しました」に切り替える。"""
+    rows, total = [], 0
+    for e in evs:
+        d = datetime.date.fromisoformat(e["date"])
+        n = e.get("participants")
+        total += n or 0
+        rows.append(f'<li><span class="fe-date"><b>{d.month}/{d.day}</b><small>（{WEEK[d.weekday()]}）</small></span>'
+                    f'<span class="fe-place"><b>{esc(e.get("venue", e["place"]))}</b><small>{esc(e.get("area", ""))}</small></span>'
+                    f'<span class="fe-count">{f"<b>{n}</b>名" if n else ""}</span></li>')
+    photos = "".join(f'<li><img src="{prefix}assets/photos/{esc(x)}" alt="{esc(FEATURED["title"])} 講習会の様子" loading="lazy"></li>'
+                     for x in FEATURED.get("photos", []))
+    rep = next((r for r in REPORTS if r["slug"] == FEATURED.get("report")), None)
+    if rep:
+        link = f'<a class="btn btn-primary fe-btn" href="{prefix}reports/{rep["slug"]}/">開催報告を読む {ARROW}</a>'
+    else:
+        link = '<p class="fe-note">当日の様子は、開催報告として近日このホームページでご紹介します。</p>'
+    d0 = datetime.date.fromisoformat(evs[0]["date"])
+    sum_line = f'<p class="fe-total">{len(evs)}会場で<b>{total}</b>名の方にご参加いただきました</p>' if total else ""
+    return f"""<section class="feature-event fe-after" id="next-course" aria-labelledby="fe-title"><div class="wrap">
+<div class="fe-card">
+<div class="fe-head">
+<span class="fe-eyebrow">{d0.month}月の救命講習会　開催しました</span>
+<h2 id="fe-title">{esc(FEATURED.get("thanks_title", "ご参加ありがとうございました"))}<small>{esc(FEATURED["title"])}　{esc(FEATURED["subtitle"])}</small></h2>
+<p>{esc(FEATURED.get("thanks_text", ""))}</p>
+{sum_line}
+</div>
+<div class="fe-body">
+<ol class="fe-list" aria-label="開催した会場">{"".join(rows)}</ol>
+{link}
+<p class="fe-links"><a href="{prefix}contact/#request">うちの地域・職場でも開いてほしい（出張講習のご相談）→</a></p>
+</div>
+{f'<ul class="fe-photos">{photos}</ul>' if photos else ''}
+{credit_html}
+</div>
+</div></section>"""
+
+
+def outreach_panel(prefix):
+    """受付中・開催しましたの表示がない時期のトップの枠。季節でテーマが替わる。"""
+    if not OUTREACH:
+        return ""
+    month = datetime.date.fromisoformat(TODAY).month
+    eyebrow, title, text = next((x[1], x[2], x[3]) for x in OUTREACH["seasons"] if month in x[0])
+    conds = "".join(f"<li>{esc(x)}</li>" for x in OUTREACH["conditions"])
+    places = "".join(f"<li>{esc(x)}</li>" for x in OUTREACH["places"])
+    recent = sorted(REPORTS, key=lambda r: r["date"], reverse=True)[:3]
+    cards = "".join(f'<li><a href="{prefix}reports/{r["slug"]}/"><img src="{prefix}assets/photos/{esc(r["photo"])}" alt="" loading="lazy">'
+                    f'<span class="or-date">{jdate(r["date"])}</span><span class="or-title">{esc(r["title"])}</span></a></li>'
+                    for r in recent if r.get("photo"))
+    return f"""<section class="feature-event fe-outreach" id="next-course" aria-labelledby="fe-title"><div class="wrap">
+<div class="fe-card">
+<div class="fe-head">
+<span class="fe-eyebrow">{esc(eyebrow)}</span>
+<h2 id="fe-title">{esc(OUTREACH["title"])}<small>{esc(title)}</small></h2>
+<p>{esc(text)}</p>
+<p class="or-lead">{esc(OUTREACH["lead"])}</p>
+<ul class="fe-points">{places}</ul>
+</div>
+<div class="fe-body">
+<ul class="or-conds">{conds}</ul>
+<a class="btn btn-primary fe-btn" href="{prefix}contact/#request">{esc(OUTREACH["button"])} {ARROW}</a>
+<p class="fe-links"><a href="{prefix}courses/">講習の内容・時間を見る →</a></p>
+</div>
+{f'<div class="or-recent"><h3>最近の活動</h3><ul>{cards}</ul><p class="fe-links"><a href="{prefix}reports/">活動報告をすべて見る →</a></p></div>' if cards else ''}
 </div>
 </div></section>"""
 
@@ -405,7 +484,7 @@ def top(prefix):
         news_html = None
     fe = featured_event(prefix)
     bar = ""
-    if fe:
+    if fe and any(e.get("series") == FEATURED["series"] and e["date"] >= TODAY for e in EVENTS):
         evs = sorted({e["date"] for e in EVENTS if e.get("series") == FEATURED["series"] and e["date"] >= TODAY})
         days = "・".join(f"{datetime.date.fromisoformat(x).day}" for x in evs)
         m = datetime.date.fromisoformat(evs[0]).month
@@ -464,7 +543,7 @@ def top(prefix):
 </div>
 </section>
 
-{fe}
+{fe or outreach_panel(prefix)}
 <div class="wrap" style="padding-bottom:clamp(56px,7vw,88px)">
 <div class="news">
 <span class="news-label">お知らせ</span>
