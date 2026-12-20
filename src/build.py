@@ -397,7 +397,7 @@ def after_panel(prefix, evs, credit_html):
     caution = ""
     if c:
         tips = "".join(f"<li>{esc(x)}</li>" for x in c.get("tips", []))
-        caution = (f'<div class="fe-caution"><h3>{esc(c["title"])}</h3><p>{esc(c["text"])}</p>'
+        caution = (f'<div class="fe-caution" id="choking"><h3>{esc(c["title"])}</h3><p>{esc(c["text"])}</p>'
                    f'{f"<ul>{tips}</ul>" if tips else ""}</div>')
     h = FEATURED.get("after_handout")
     flyer_html = ""
@@ -512,6 +512,8 @@ def top(prefix):
         m = datetime.date.fromisoformat(evs[0]).month
         bar = (f'<a class="fe-bar" href="#next-course"><b>受付中</b>{m}/{days} 救命講習会（参加無料）申し込みはこちら ↓</a>')
         news_html = None  # 大きな案内枠があるときは、お知らせ欄は最新の活動報告にする
+    elif fe and FEATURED.get("after_caution", {}).get("bar"):
+        bar = f'<a class="fe-bar fe-bar-caution" href="#choking"><b>注意</b>{"<br>".join(esc(x) for x in FEATURED["after_caution"]["bar"].split("／"))} ↓</a>'
     inars_up = sorted([c for c in INARS_COURSES if c["date"] >= TODAY], key=lambda c: c["date"])
 
     def next_line(items, label):

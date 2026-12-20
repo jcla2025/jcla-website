@@ -576,3 +576,4 @@ p { margin: 0; }
 .fe-caution li { font-size: 14px; font-weight: 700; color: var(--accent-deep); background: #FFFFFF; border-radius: 999px; padding: 5px 14px; }
 .fe-handout .fl-list { grid-template-columns: minmax(0, 360px); }
 @media (max-width: 720px) { .fe-handout .fl-list { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; } .fe-handout .fl-head p::after { content: none; } }
+#choking { scroll-margin-top: 90px; }
