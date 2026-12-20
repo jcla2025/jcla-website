@@ -284,6 +284,29 @@ def plans_html():
     return "".join(out)
 
 
+def flyer_section(prefix, evs, heading, note):
+    """会場ごとのポスター見本（タップで拡大）と保存・共有ボタン。"""
+    flyers = []
+    for e in evs:
+        if not e.get("flyer"):
+            continue
+        d = datetime.date.fromisoformat(e["date"])
+        src = f'{prefix}assets/flyers/{e["flyer"]}'
+        label = f'{d.month}/{d.day}（{WEEK[d.weekday()]}）{e.get("venue", e["place"])}'
+        dl_name = f'救命講習会ポスター_{d.month}月{d.day}日_{e.get("venue", "")}.pdf'
+        flyers.append(f'<li><a class="fl-img" href="{src}-large.jpg" data-zoom="{src}-large.jpg" data-pdf="{src}.pdf" data-dl="{esc(dl_name)}" data-label="{esc(label)}" aria-label="{esc(label)}のポスターを大きく見る">'
+                      f'<img src="{src}.jpg" alt="{esc(label)} 救命講習会のポスター" width="640" height="905" loading="lazy"><span class="fl-zoom" aria-hidden="true">タップで拡大</span></a>'
+                      f'<p class="fl-cap">{esc(label)}</p>'
+                      f'<button type="button" class="fl-dl">保存・共有する（PDF）</button></li>')
+    flyer_html = ""
+    if flyers:
+        flyer_html = f"""<div class="fe-flyers" id="flyers">
+<div class="fl-head"><h3>{esc(heading)}<small>（{len(flyers)}会場）</small></h3><p>{esc(note)}</p></div>
+<ul class="fl-list">{"".join(flyers)}</ul>
+</div>"""
+    return flyers, flyer_html
+
+
 def featured_event(prefix, courses_link=True):
     """トップ・講習会ページの「今いちばん案内したい講習会」枠。開催日が全部過ぎたら出さない。"""
     if not FEATURED:
@@ -305,24 +328,7 @@ def featured_event(prefix, courses_link=True):
                     f'<span class="fe-time">{esc(e.get("time", ""))}</span>'
                     f'<span class="fe-place"><b>{esc(e.get("venue", e["place"]))}</b><small>{esc(e.get("area", ""))}</small></span></li>')
     points = "".join(f"<li>{esc(x)}</li>" for x in FEATURED.get("points", []))
-    flyers = []
-    for e in evs:
-        if not e.get("flyer"):
-            continue
-        d = datetime.date.fromisoformat(e["date"])
-        src = f'{prefix}assets/flyers/{e["flyer"]}'
-        label = f'{d.month}/{d.day}（{WEEK[d.weekday()]}）{e.get("venue", e["place"])}'
-        dl_name = f'救命講習会ポスター_{d.month}月{d.day}日_{e.get("venue", "")}.pdf'
-        flyers.append(f'<li><a class="fl-img" href="{src}-large.jpg" data-zoom="{src}-large.jpg" data-pdf="{src}.pdf" data-dl="{esc(dl_name)}" data-label="{esc(label)}" aria-label="{esc(label)}のポスターを大きく見る">'
-                      f'<img src="{src}.jpg" alt="{esc(label)} 救命講習会のポスター" width="640" height="905" loading="lazy"><span class="fl-zoom" aria-hidden="true">タップで拡大</span></a>'
-                      f'<p class="fl-cap">{esc(label)}</p>'
-                      f'<button type="button" class="fl-dl">保存・共有する（PDF）</button></li>')
-    flyer_html = ""
-    if flyers:
-        flyer_html = f"""<div class="fe-flyers" id="flyers">
-<div class="fl-head"><h3>講習会ポスター<small>（{len(flyers)}会場）</small></h3><p>{esc(FEATURED.get("flyer_note", ""))}</p></div>
-<ul class="fl-list">{"".join(flyers)}</ul>
-</div>"""
+    flyers, flyer_html = flyer_section(prefix, evs, "講習会ポスター", FEATURED.get("flyer_note", ""))
     credit_html = ""
     if FEATURED.get("support") or FEATURED.get("organizer"):
         def names(xs):
@@ -387,6 +393,20 @@ def after_panel(prefix, evs, credit_html):
         link = f'<a class="btn btn-primary fe-btn" href="{prefix}reports/{rep["slug"]}/">開催報告を読む {ARROW}</a>'
     else:
         link = '<p class="fe-note">当日の様子は、開催報告として近日このホームページでご紹介します。</p>'
+    c = FEATURED.get("after_caution")
+    caution = ""
+    if c:
+        tips = "".join(f"<li>{esc(x)}</li>" for x in c.get("tips", []))
+        caution = (f'<div class="fe-caution"><h3>{esc(c["title"])}</h3><p>{esc(c["text"])}</p>'
+                   f'{f"<ul>{tips}</ul>" if tips else ""}</div>')
+    h = FEATURED.get("after_handout")
+    flyer_html = ""
+    if h:
+        src = f'{prefix}assets/flyers/{h["file"]}'
+        flyer_html = (f'<div class="fe-flyers fe-handout" id="flyers"><div class="fl-head"><h3>{esc(h["title"])}</h3><p>{esc(h["note"])}</p></div>'
+                      f'<ul class="fl-list"><li><a class="fl-img" href="{src}-large.jpg" data-zoom="{src}-large.jpg" data-pdf="{src}.pdf" data-dl="{esc(h["dl"])}" data-label="{esc(h["label"])}" aria-label="{esc(h["label"])}を大きく見る">'
+                      f'<img src="{src}.jpg" alt="{esc(h["label"])}" width="640" height="905" loading="lazy"><span class="fl-zoom" aria-hidden="true">タップで拡大</span></a>'
+                      f'<p class="fl-cap">{esc(h["label"])}</p><button type="button" class="fl-dl">保存・共有する（PDF）</button></li></ul></div>')
     d0 = datetime.date.fromisoformat(evs[0]["date"])
     sum_line = f'<p class="fe-total">{len(evs)}会場で<b>{total}</b>名の方にご参加いただきました</p>' if total else ""
     return f"""<section class="feature-event fe-after" id="next-course" aria-labelledby="fe-title"><div class="wrap">
@@ -403,6 +423,8 @@ def after_panel(prefix, evs, credit_html):
 <p class="fe-links"><a href="{prefix}contact/#request">うちの地域・職場でも開いてほしい（出張講習のご相談）→</a></p>
 </div>
 {f'<ul class="fe-photos">{photos}</ul>' if photos else ''}
+{caution}
+{flyer_html}
 {credit_html}
 </div>
 </div></section>"""
