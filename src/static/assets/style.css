@@ -577,3 +577,10 @@ p { margin: 0; }
 .fe-handout .fl-list { grid-template-columns: minmax(0, 360px); }
 @media (max-width: 720px) { .fe-handout .fl-list { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; } .fe-handout .fl-head p::after { content: none; } }
 #choking { scroll-margin-top: 90px; }
+/* ダウンロードを主役に、送るは控えめに（共有できる端末だけ表示） */
+.fl-dl::before { content: "↓" !important; font-size: 16px !important; }
+.fl-send, .flv-send { display: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--navy); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 2px; }
+.can-share .fl-send { display: block; margin: 0 auto; }
+.can-share .flv-send { display: inline-block; color: #FFFFFF; }
+.flv-inapp-hint { display: none; flex-basis: 100%; margin: 0; text-align: center; font-size: 12.5px; color: #FFD9A8; line-height: 1.6; }
+.flv-inapp .flv-inapp-hint { display: block; }

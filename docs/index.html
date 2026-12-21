@@ -81,7 +81,7 @@ if(ev)gtag('event',ev,{link_text:t,link_url:h,page_path:location.pathname});},tr
 </div>
 
 <div class="fe-caution" id="choking"><h3>この年末年始、のどの詰まりに気をつけましょう</h3><p>家族や大切な人と食卓を囲むことが多い年末年始は、お餅などがのどに詰まる事故が起こりやすい季節です。もしものとき、そばにいるあなたが動けるように。下の資料を、ご家族と一緒に見ておいてください。</p><ul><li>小さく切って食べる</li><li>お茶や汁物でのどを潤してから</li><li>ゆっくり、よくかんで食べる</li><li>お子さま・ご高齢の方の食事は、周りで見守る</li></ul></div>
-<div class="fe-flyers fe-handout" id="flyers"><div class="fl-head"><h3>ご家庭で使える資料「のどの詰まりに気をつけて」</h3><p>詰まらせないための工夫と、もしものときの動き方をA4・1枚にまとめました。冷蔵庫に貼ったり、ご家族やご近所の方に送ったりして、ご自由にお使いください。</p></div><ul class="fl-list"><li><a class="fl-img" href="assets/flyers/2026-12-choking-large.jpg" data-zoom="assets/flyers/2026-12-choking-large.jpg" data-pdf="assets/flyers/2026-12-choking.pdf" data-dl="のどの詰まりに気をつけて_日本臨床ライフサポート協会.pdf" data-label="のどの詰まりに気をつけて（A4・1枚）" aria-label="のどの詰まりに気をつけて（A4・1枚）を大きく見る"><img src="assets/flyers/2026-12-choking.jpg" alt="のどの詰まりに気をつけて（A4・1枚）" width="640" height="905" loading="lazy"><span class="fl-zoom" aria-hidden="true">タップで拡大</span></a><p class="fl-cap">のどの詰まりに気をつけて（A4・1枚）</p><button type="button" class="fl-dl">保存・共有する（PDF）</button></li></ul></div>
+<div class="fe-flyers fe-handout" id="flyers"><div class="fl-head"><h3>ご家庭で使える資料「のどの詰まりに気をつけて」</h3><p>詰まらせないための工夫と、もしものときの動き方をA4・1枚にまとめました。冷蔵庫に貼ったり、ご家族やご近所の方に送ったりして、ご自由にお使いください。</p></div><ul class="fl-list"><li><a class="fl-img" href="assets/flyers/2026-12-choking-large.jpg" data-zoom="assets/flyers/2026-12-choking-large.jpg" data-pdf="assets/flyers/2026-12-choking.pdf" data-dl="のどの詰まりに気をつけて_日本臨床ライフサポート協会.pdf" data-label="のどの詰まりに気をつけて（A4・1枚）" aria-label="のどの詰まりに気をつけて（A4・1枚）を大きく見る"><img src="assets/flyers/2026-12-choking.jpg" alt="のどの詰まりに気をつけて（A4・1枚）" width="640" height="905" loading="lazy"><span class="fl-zoom" aria-hidden="true">タップで拡大</span></a><p class="fl-cap">のどの詰まりに気をつけて（A4・1枚）</p><button type="button" class="fl-dl">ダウンロード（PDF）</button><button type="button" class="fl-send">LINE・メールで送る</button></li></ul></div>
 <dl class="fe-credit" aria-label="主催・後援など"><div><dt>主催</dt><dd><ul><li>一般社団法人日本臨床ライフサポート協会</li></ul></dd></div><div><dt>共催</dt><dd><ul><li>医療法人社団 藤田病院</li></ul><small>岡山市東区西大寺会場</small></dd></div><div><dt>後援</dt><dd><ul><li>公益社団法人岡山県医師会</li><li>公益社団法人岡山県看護協会</li><li>岡山県教育委員会</li><li>医療法人平病院</li><li>山陽新聞社</li></ul><p class="cr-local"><b>12/19 藤田病院会場</b><span>岡山市教育委員会　岡山市消防局</span></p><p class="cr-local"><b>12/20 市立備前病院会場</b><span>備前市　備前市教育委員会　備前市社会福祉協議会</span></p><p class="cr-local"><b>12/20 赤磐医師会病院会場</b><span>公益社団法人赤磐医師会　赤磐市　赤磐市教育委員会</span></p></dd></div><div><dt>協賛</dt><dd><ul><li>Reuse Pro</li></ul></dd></div></dl>
 </div>
 </div></section>
@@ -266,21 +266,26 @@ var cache={};function getFile(url,name){if(cache[url])return cache[url];cache[ur
 function warm(){L.forEach(function(a){getFile(a.getAttribute('data-pdf'),a.getAttribute('data-dl'));});}
 var sec=document.getElementById('flyers');if(sec&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){warm();io.disconnect();}});io.observe(sec);}
 var v=document.createElement('div');v.className='fl-viewer';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
-v.innerHTML='<div class="flv-bar"><span class="flv-title"></span><button type="button" class="flv-close">× 閉じる</button></div><div class="flv-body"><img alt=""></div><div class="flv-foot"><p class="flv-hint">画像を長押しすると、写真として保存できます</p><button type="button" class="flv-share">PDFを保存・共有する</button><button type="button" class="flv-close flv-close2">閉じて戻る</button></div>';
+v.innerHTML='<div class="flv-bar"><span class="flv-title"></span><button type="button" class="flv-close">× 閉じる</button></div><div class="flv-body"><img alt=""></div><div class="flv-foot"><p class="flv-hint">画像を長押しすると、写真として保存することもできます</p><p class="flv-inapp-hint">このアプリの中では、ダウンロードができない場合があります。画像を長押しして保存するか、右上のメニューから「ブラウザで開く」を選んでください。</p><button type="button" class="flv-share">ダウンロード（PDF）</button><button type="button" class="flv-send">LINE・メールで送る</button><button type="button" class="flv-close flv-close2">閉じて戻る</button></div>';
 document.body.appendChild(v);var img=v.querySelector('img'),t=v.querySelector('.flv-title'),sh=v.querySelector('.flv-share'),cur=null,opened=false;
 function open(a){cur=a;img.src=a.getAttribute('data-zoom');img.alt=a.getAttribute('data-label')+'のポスター';t.textContent=a.getAttribute('data-label');
 if(!opened){v.hidden=false;opened=true;document.documentElement.classList.add('flv-open');try{history.pushState({flv:1},'');}catch(_){}}v.querySelector('.flv-close').focus();}
 function shut(fromPop){if(!opened)return;opened=false;v.hidden=true;document.documentElement.classList.remove('flv-open');img.removeAttribute('src');if(!fromPop&&history.state&&history.state.flv)history.back();}
-function save(a,btn){var url=a.getAttribute('data-pdf'),name=a.getAttribute('data-dl');if(window.gtag)gtag('event','flyer_download_click',{link_url:url});
+function dl(f,name){var u=URL.createObjectURL(f),x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);}
+var inApp=/Line[/]|FBAN|FBAV|Instagram/.test(navigator.userAgent);
+function save(a,btn,mode){var url=a.getAttribute('data-pdf'),name=a.getAttribute('data-dl');if(window.gtag)gtag('event',mode==='share'?'flyer_share_click':'flyer_download_click',{link_url:url});
+if(inApp&&mode!=='share'){open(a);v.classList.add('flv-inapp');return;}
 var o=btn.textContent;btn.textContent='準備中…';
 getFile(url,name).then(function(f){btn.textContent=o;
- if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:name}).catch(function(){});}
- var u=URL.createObjectURL(f),x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);
- if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&!opened)open(a);
+ if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:name}).catch(function(){});}
+ dl(f,name);
 }).catch(function(){btn.textContent=o;open(a);});}
 L.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);getFile(a.getAttribute('data-pdf'),a.getAttribute('data-dl'));if(window.gtag)gtag('event','flyer_view_click',{link_url:a.getAttribute('data-pdf')});});});
-document.querySelectorAll('.fl-dl').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();var a=btn.closest('li').querySelector('a[data-zoom]');save(a,btn);});});
-sh.addEventListener('click',function(){if(cur)save(cur,sh);});
+document.querySelectorAll('.fl-dl').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();save(btn.closest('li').querySelector('a[data-zoom]'),btn,'dl');});});
+document.querySelectorAll('.fl-send').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();save(btn.closest('li').querySelector('a[data-zoom]'),btn,'share');});});
+if(navigator.canShare)document.documentElement.classList.add('can-share');
+sh.addEventListener('click',function(){if(cur)save(cur,sh,'dl');});
+v.querySelector('.flv-send').addEventListener('click',function(){if(cur)save(cur,this,'share');});
 v.querySelectorAll('.flv-close').forEach(function(c){c.addEventListener('click',function(){shut(false);});});
 v.querySelector('.flv-body').addEventListener('click',function(e){if(e.target===this)shut(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')shut(false);});

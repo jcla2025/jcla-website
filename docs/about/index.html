@@ -149,21 +149,26 @@ var cache={};function getFile(url,name){if(cache[url])return cache[url];cache[ur
 function warm(){L.forEach(function(a){getFile(a.getAttribute('data-pdf'),a.getAttribute('data-dl'));});}
 var sec=document.getElementById('flyers');if(sec&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){warm();io.disconnect();}});io.observe(sec);}
 var v=document.createElement('div');v.className='fl-viewer';v.hidden=true;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
-v.innerHTML='<div class="flv-bar"><span class="flv-title"></span><button type="button" class="flv-close">× 閉じる</button></div><div class="flv-body"><img alt=""></div><div class="flv-foot"><p class="flv-hint">画像を長押しすると、写真として保存できます</p><button type="button" class="flv-share">PDFを保存・共有する</button><button type="button" class="flv-close flv-close2">閉じて戻る</button></div>';
+v.innerHTML='<div class="flv-bar"><span class="flv-title"></span><button type="button" class="flv-close">× 閉じる</button></div><div class="flv-body"><img alt=""></div><div class="flv-foot"><p class="flv-hint">画像を長押しすると、写真として保存することもできます</p><p class="flv-inapp-hint">このアプリの中では、ダウンロードができない場合があります。画像を長押しして保存するか、右上のメニューから「ブラウザで開く」を選んでください。</p><button type="button" class="flv-share">ダウンロード（PDF）</button><button type="button" class="flv-send">LINE・メールで送る</button><button type="button" class="flv-close flv-close2">閉じて戻る</button></div>';
 document.body.appendChild(v);var img=v.querySelector('img'),t=v.querySelector('.flv-title'),sh=v.querySelector('.flv-share'),cur=null,opened=false;
 function open(a){cur=a;img.src=a.getAttribute('data-zoom');img.alt=a.getAttribute('data-label')+'のポスター';t.textContent=a.getAttribute('data-label');
 if(!opened){v.hidden=false;opened=true;document.documentElement.classList.add('flv-open');try{history.pushState({flv:1},'');}catch(_){}}v.querySelector('.flv-close').focus();}
 function shut(fromPop){if(!opened)return;opened=false;v.hidden=true;document.documentElement.classList.remove('flv-open');img.removeAttribute('src');if(!fromPop&&history.state&&history.state.flv)history.back();}
-function save(a,btn){var url=a.getAttribute('data-pdf'),name=a.getAttribute('data-dl');if(window.gtag)gtag('event','flyer_download_click',{link_url:url});
+function dl(f,name){var u=URL.createObjectURL(f),x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);}
+var inApp=/Line[/]|FBAN|FBAV|Instagram/.test(navigator.userAgent);
+function save(a,btn,mode){var url=a.getAttribute('data-pdf'),name=a.getAttribute('data-dl');if(window.gtag)gtag('event',mode==='share'?'flyer_share_click':'flyer_download_click',{link_url:url});
+if(inApp&&mode!=='share'){open(a);v.classList.add('flv-inapp');return;}
 var o=btn.textContent;btn.textContent='準備中…';
 getFile(url,name).then(function(f){btn.textContent=o;
- if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:name}).catch(function(){});}
- var u=URL.createObjectURL(f),x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);
- if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)&&!opened)open(a);
+ if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:name}).catch(function(){});}
+ dl(f,name);
 }).catch(function(){btn.textContent=o;open(a);});}
 L.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);getFile(a.getAttribute('data-pdf'),a.getAttribute('data-dl'));if(window.gtag)gtag('event','flyer_view_click',{link_url:a.getAttribute('data-pdf')});});});
-document.querySelectorAll('.fl-dl').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();var a=btn.closest('li').querySelector('a[data-zoom]');save(a,btn);});});
-sh.addEventListener('click',function(){if(cur)save(cur,sh);});
+document.querySelectorAll('.fl-dl').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();save(btn.closest('li').querySelector('a[data-zoom]'),btn,'dl');});});
+document.querySelectorAll('.fl-send').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();save(btn.closest('li').querySelector('a[data-zoom]'),btn,'share');});});
+if(navigator.canShare)document.documentElement.classList.add('can-share');
+sh.addEventListener('click',function(){if(cur)save(cur,sh,'dl');});
+v.querySelector('.flv-send').addEventListener('click',function(){if(cur)save(cur,this,'share');});
 v.querySelectorAll('.flv-close').forEach(function(c){c.addEventListener('click',function(){shut(false);});});
 v.querySelector('.flv-body').addEventListener('click',function(e){if(e.target===this)shut(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')shut(false);});
